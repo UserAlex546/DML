@@ -11,32 +11,33 @@ struct TileD {
 };
 
 struct Tile2D {
-    Vec2 position, velocity, start_pos;
-    RectangleShape2D hitbox;
-    uint16_t gType;
-    uint8_t cType;
-    uint8_t mType;
+	Vec2 position, velocity, start_pos;
+	RectangleShape2D hitbox;
+	int gType;
+	int cType;
 
-    Sprite2D sprite;
-    bool flipped;
+	const char* animation;
 
-    Tile2D(Vec2 pos, RectangleShape2D hb, Texture2D* texture);
+	Sprite2D sprite;
+	bool flipped;
 
-    RectangleShape2D getHitbox() const;
+	Tile2D(Vec2 pos, RectangleShape2D hb, Texture2D* texture);
 
-    void move(Vec2& move);
+	RectangleShape2D getHitbox() const;
 
-    void setSpriteDst(RectangleShape2D& dst);
+	void move(Vec2& move);
 
-    void setShader(Shader* shader);
+	void setSpriteDst(RectangleShape2D& dst);
 
-    void animate(const char* name, RectangleShape2D dst, short f, short s);
+	void setShader(Shader* shader);
 
-    void setFlipping(unsigned char flip);
+	void animate(const char* name, RectangleShape2D dst, short f, short s);
 
-    bool getInCamera(Camera2D* camera, float margin) const;
+	void setFlipping(short flip);
 
-    void render(Camera2D* cam = nullptr);
+	bool getInCamera(Camera2D* camera, float margin) const;
+
+	void render(Camera2D* camera = nullptr);
 };
 
 #endif //DML_TILE2D_H

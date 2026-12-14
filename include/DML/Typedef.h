@@ -2,13 +2,13 @@
 #define DML_TYPEDEF_H
 
 #include <SDL3/SDL.h>
-#include <SDL3_image/SDL_image.h>
 #include <SDL3_mixer/SDL_mixer.h>
 
-// Graphic stuff
+// Data base
+using i8 = char;
+using i16 = short;
+using i32 = float;
+using i64 = double;
 
-// Audio stuff
-typedef MIX_Audio Audio;
-typedef MIX_Track Track;
 
 #endif //DML_TYPEDEF_H

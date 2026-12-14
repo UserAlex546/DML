@@ -3,6 +3,7 @@
 
 // Default
 #include "Window/Window.h"
+#include "Color/Color.h"
 #include "Text/Text.h"
 #include "Shader/Shader.h"
 

@@ -1,8 +1,6 @@
 #ifndef DML_RECTANGLESHAPE_H
 #define DML_RECTANGLESHAPE_H
 
-#include "DML/Typedef.h"
-
 struct RectangleShape2D {
     float x, y, w, h;
 
@@ -10,12 +8,11 @@ struct RectangleShape2D {
     RectangleShape2D(float i_x, float i_y, float i_w, float i_h):
     x(i_x), y(i_y), w(i_w), h(i_h) {}
 
-    void resize(float i_x, float i_y, float i_w, float i_h) {
-        x = i_x;
-        y = i_y;
-        w = i_w;
-        h = i_h;
-    }
+    void resize(float i_x, float i_y, float i_w, float i_h);
+    bool intersects(float x, float y) const;
+
+    static void rotate(float speed);
+    static void render();
 };
 
 struct RectangleShape3D {

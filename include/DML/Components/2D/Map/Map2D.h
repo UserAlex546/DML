@@ -8,27 +8,31 @@
 
 class Map2D {
 public:
-    Map2D(Texture2D* texture);
-    ~Map2D();
+	Map2D(Texture2D* texture);
+	~Map2D();
 
-    bool loadFromFile(const char* path);
-    void buildTiles();
+	void setTexture(Texture2D* texture);
+	void setShader(Shader* shader);
 
-    void render(Shader* shader, Camera2D* camera = nullptr);
-    void removeTile(Tile2D* tile);
+	bool loadFromFile(const char* path);
+	void buildTiles();
 
-    const std::vector<Tile2D*>& getTiles() const { return tiles; };
-    Tile2D* getTilesWithId(int id);
+	void render(Camera2D* camera = nullptr);
+	void removeTile(Tile2D* tile);
 
-    int getWidth() const { return width; };
-    int getHeight() const { return height; };
+	const std::vector<Tile2D*>& getTiles() const { return tiles; };
+
+	int getWidth() const { return width; };
+	int getHeight() const { return height; };
 
 private:
-    Texture2D* texture;
-    int width, height;
+	Texture2D* texture;
+	Shader* shader;
 
-    std::vector<Tile2D*> tiles;
-    std::vector<std::vector<TileD>> map;
+	int width, height;
+
+	std::vector<Tile2D*> tiles;
+	std::vector<std::vector<TileD>> map;
 };
 
 

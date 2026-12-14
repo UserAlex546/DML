@@ -2,7 +2,13 @@
 #define DML_SHADER_H
 
 #include "DML/Math.h"
-#include <glad/gl.h>
+#include <glad/glad.h>
+
+/*
+ *	This class we need for making shaders and their loading easier
+ *	You even can keep whole fucking palletes in them!
+ *  Isn't this great?
+ */
 
 struct Shader {
     GLuint id = 0;

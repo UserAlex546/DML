@@ -1,6 +1,7 @@
 #ifndef DML_CAMERA2D_H
 #define DML_CAMERA2D_H
 
+#include "DML/Global.h"
 #include "DML/Math.h"
 #include "DML/Shapes/RectangleShape.h"
 

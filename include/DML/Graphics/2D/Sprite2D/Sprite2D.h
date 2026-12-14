@@ -6,8 +6,7 @@
 #include "DML/Math.h"
 #include "DML/Graphics/2D/Camera2D/Camera2D.h"
 #include "DML/Graphics/Shader/Shader.h"
-
-#include "Animation.h"
+#include "DML/Global.h"
 #include "DML/Graphics/2D/Texture2D/Texture2D.h"
 #include "DML/Shapes/RectangleShape.h"
 
@@ -24,6 +23,8 @@ public:
 
     Texture2D* getTexture() const;
 
+    Shader* getShader() const;
+
     Vec2& getOrigin();
 
     // Static functions
@@ -33,40 +34,32 @@ public:
     void setTextureRect(RectangleShape2D& rect);
 
     // Origin
-    void setOrigin(float x, float y);
-
-    void setOrigin(Vec2& org);
+    void setOrigin(Vec2 origin);
 
     // Position
-    void setPosition(float x, float y);
-
-    void setPosition(Vec2& pos);
+    void setPosition(Vec2 position);
 
     // Rotation
-    void setRotation(float value);
-
-    void setRotationSpeed(float speed);
+    void rotate(float value, short type = SPR_ROT_SET);
 
     // Transforming
-    void setScale(float s_x, float s_y);
+    void setScale(Vec2 size);
 
-    void setScale(Vec2& s_size);
-
-    void flip(bool b, short type);
+    void flip(bool b, short type = SPR_FLIP_HORI);
 
     void setVisible(bool b) { visible = b; };
 
     bool getVisible() const { return visible; };
 
     // Shader
-    void setShader(Shader* shdr);
+    void setShader(Shader* shader);
 
     // Animating
     void set_animated(bool b);
 
-    void create_animation(const char* name, int x, int y, uint16_t f, uint16_t s);
+    void create_animation(const char* name, int x, int y, uint16_t frames, uint16_t speed);
 
-    void set_animation(const char* name, bool l = true);
+    void set_animation(const char* name, bool looping = true);
 
     void pause_animation(bool b);
 
@@ -76,12 +69,24 @@ public:
 
     uint32_t get_frame() const { return currentFrame; };
 
-    uint16_t get_frames() const { return frames; };
+    uint16_t get_frames() const { return aFrames; };
 
-    void render(const Camera2D* cam = nullptr);
+    void render(Camera2D* cam = nullptr);
+
+    void clear();
 
 private:
-    RectangleShape2D size;
+	struct Animation {
+		int x, y;
+
+		unsigned short frames, speed;
+
+		Animation(): x(0), y(0), frames(0), speed(0) {}
+
+		Animation(int i_x, int i_y, short f, short s): x(i_x), y(i_y), frames(f), speed(s) {}
+	};
+
+    RectangleShape2D sourceRectangle;
 
     Texture2D* texture;
 
@@ -90,13 +95,16 @@ private:
     Vec2 origin;
 
     // Variables
-    Vec2 position, scale, aSrcP;
+    Vec2 position, scale;
 
     float rotation;
 
-    uint16_t frames, speed;
+    // Animation
+    short aFrames, aSpeed;
 
-    bool flippedH, flippedV, rotated, scaled, animated, pingpong;
+    const char* currentAnimation;
+
+    bool flippedH, flippedV, animated, pingpong;
 
     bool visible;
 
@@ -106,7 +114,7 @@ private:
     Uint32 lastTick;
     Uint32 pauseOffset;
 
-    std::map<const char*, Animation> animList;
+    std::map<const char*, Animation> aList;
 };
 
 #endif //DML_SPRITE2D_H

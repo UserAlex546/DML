@@ -1,7 +1,7 @@
 #ifndef DML_TEXTURE2D_H
 #define DML_TEXTURE2D_H
 
-#include <glad/gl.h>
+#include <glad/glad.h>
 #include <SDL3/SDL.h>
 
 struct Texture2D {
@@ -15,7 +15,6 @@ struct Texture2D {
     Texture2D& operator=(Texture2D&& other) noexcept;
 
     bool loadFromFile(const char* path);
-    bool loadFromSurface(SDL_Surface* surface);
 
     void bind(unsigned int uint = 0) const;
 

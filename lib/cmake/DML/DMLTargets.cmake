@@ -7,7 +7,7 @@ if(CMAKE_VERSION VERSION_LESS "2.8.12")
    message(FATAL_ERROR "CMake >= 2.8.12 required")
 endif()
 cmake_policy(PUSH)
-cmake_policy(VERSION 2.8.12...3.31)
+cmake_policy(VERSION 2.8.12...4.2)
 #----------------------------------------------------------------
 # Generated CMake target import file.
 #----------------------------------------------------------------
@@ -60,7 +60,7 @@ add_library(DML::DML SHARED IMPORTED)
 
 set_target_properties(DML::DML PROPERTIES
   INTERFACE_INCLUDE_DIRECTORIES "${_IMPORT_PREFIX}/include;${_IMPORT_PREFIX}/include"
-  INTERFACE_LINK_LIBRARIES "SDL3::SDL3-shared;SDL3_image::SDL3_image-shared;SDL3_mixer::SDL3_mixer-shared;SDL3_ttf::SDL3_ttf-shared"
+  INTERFACE_LINK_LIBRARIES "SDL3::SDL3-shared;SDL3_mixer::SDL3_mixer-shared;OpenGL::GL"
 )
 
 # Load information for each installed configuration.

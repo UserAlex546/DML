@@ -26,11 +26,9 @@ endmacro()
 
 include(CMakeFindDependencyMacro)
 
-# These lines are required because DML’s public interface uses SDL
-find_dependency(SDL3 REQUIRED)
-find_dependency(SDL3_image REQUIRED)
-find_dependency(SDL3_mixer REQUIRED)
-find_dependency(SDL3_ttf REQUIRED)
+find_dependency(SDL3 CONFIG)
+find_dependency(SDL3_mixer CONFIG)
+find_dependency(OpenGL)
 
 include("${CMAKE_CURRENT_LIST_DIR}/DMLTargets.cmake")
 
